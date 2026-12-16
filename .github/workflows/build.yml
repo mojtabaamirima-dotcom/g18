@@ -1,0 +1,61 @@
+n = nb.setContentTitle("G18")
+                              .setContentText("Updating gold price")
+                              .setSmallIcon(android.R.drawable.ic_menu_info_details)
+                              .build();
+                      try {
+                          if (Build.VERSION.SDK_INT >= 34) {
+                              startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+                          } else {
+                              startForeground(1, n);
+                          }
+                      } catch (Exception e) {
+                          stopSelf();
+                          return START_NOT_STICKY;
+                      }
+                      if (t == null || !t.isAlive()) {
+                          run = true;
+                          t = new Thread(new Runnable() {
+                              @Override
+                              public void run() {
+                                  while (run) {
+                                      try {
+                                          fetch(Svc.this);
+                                      } catch (Exception e) {
+                                      }
+                                      render(Svc.this);
+                                      try {
+                                          Thread.sleep(60000);
+                                      } catch (InterruptedException e) {
+                                          break;
+                                      }
+                                  }
+                              }
+                          });
+                          t.start();
+                      }
+                      return START_STICKY;
+                  }
+
+                  @Override
+                  public void onDestroy() {
+                      run = false;
+                      if (t != null) t.interrupt();
+                      super.onDestroy();
+                  }
+              }
+          }
+          EOF
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build
+        run: |
+          cd proj
+          gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G18-Widget-APK
+          path: proj/app/build/outputs/apk/debug/app-debug.apk
