@@ -3,7 +3,6 @@ set -e
 mkdir -p proj/app/src/main/java/com/bal/widget
 mkdir -p proj/app/src/main/res/layout
 mkdir -p proj/app/src/main/res/xml
-mkdir -p proj/app/src/main/res/drawable
 cd proj
 
 cat > settings.gradle <<'EOF'
@@ -46,8 +45,8 @@ android {
         applicationId 'com.bal.widget'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
     }
 }
 tasks.withType(JavaCompile).configureEach {
@@ -93,42 +92,28 @@ android:resizeMode="horizontal|vertical"
 android:widgetCategory="home_screen"/>
 EOF
 
-cat > app/src/main/res/drawable/bg.xml <<'EOF'
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-<solid android:color="#E61C1C1E"/>
-<corners android:radius="16dp"/>
-</shape>
-EOF
-
 cat > app/src/main/res/layout/widget.xml <<'EOF'
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 android:id="@+id/root"
 android:layout_width="match_parent"
 android:layout_height="match_parent"
 android:orientation="horizontal"
-android:gravity="center_vertical"
-android:paddingLeft="16dp"
-android:paddingRight="16dp"
-android:background="@drawable/bg">
-<TextView
-android:layout_width="0dp"
-android:layout_height="wrap_content"
-android:layout_weight="1"
-android:text="مانده"
-android:textColor="#FFD700"
-android:textSize="18sp"
-android:textStyle="bold"
-android:gravity="start"/>
+android:gravity="center"
+android:paddingLeft="8dp"
+android:paddingRight="8dp">
 <TextView
 android:id="@+id/price"
-android:layout_width="0dp"
+android:layout_width="match_parent"
 android:layout_height="wrap_content"
-android:layout_weight="2"
 android:text="..."
 android:textColor="#FFFFFF"
-android:textSize="24sp"
+android:textSize="26sp"
 android:textStyle="bold"
-android:gravity="end"/>
+android:shadowColor="#CC000000"
+android:shadowDx="0"
+android:shadowDy="0"
+android:shadowRadius="4"
+android:gravity="center"/>
 </LinearLayout>
 EOF
 
@@ -151,7 +136,10 @@ public class MainActivity extends Activity {
         t.setTextSize(18);
         t.setPadding(48, 96, 48, 48);
         setContentView(t);
-        requestPermissions(new String[]{Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS}, 1);
+        String[] perms = new String[]{
+                Manifest.permission.READ_SMS,
+                Manifest.permission.RECEIVE_SMS};
+        requestPermissions(perms, 1);
     }
 
     @Override
@@ -167,12 +155,12 @@ public class MainActivity extends Activity {
     }
 
     void refresh() {
-        if (checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED) {
+        int g = checkSelfPermission(Manifest.permission.READ_SMS);
+        if (g == PackageManager.PERMISSION_GRANTED) {
             Core.scan(this);
         }
         Core.render(this);
-        String v = getSharedPreferences("b", 0).getString("v", "---");
-        String msg = "مانده فعلی: " + v + "\n\n";
+        String msg = "مانده فعلی: " + Core.show(this) + "\n\n";
         msg += "اجازه خواندن پیامک را بدهید.\n";
         msg += "بعد روی صفحه اصلی نگه دارید و Widgets را بزنید.\n";
         msg += "ویجت Balance Widget را اضافه کنید.\n\n";
@@ -208,37 +196,63 @@ public class Core {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
-            if (c >= '\u06F0' && c <= '\u06F9') b.append((char) ('0' + (c - '\u06F0')));
-            else if (c >= '\u0660' && c <= '\u0669') b.append((char) ('0' + (c - '\u0660')));
-            else b.append(c);
+            if (c >= '\u06F0' && c <= '\u06F9') {
+                b.append((char) ('0' + (c - '\u06F0')));
+            } else if (c >= '\u0660' && c <= '\u0669') {
+                b.append((char) ('0' + (c - '\u0660')));
+            } else {
+                b.append(c);
+            }
         }
         return b.toString();
     }
 
-    static String parse(String addr, String body) {
+    static Long parse(String addr, String body) {
         if (body == null) return null;
         String t = norm(body);
         String word = "\u0645\u0627\u0646\u062F\u0647";
         String rx = word + "[^0-9]*([0-9][0-9,\u066C\u060C]*)";
         Matcher m = Pattern.compile(rx).matcher(t);
         if (!m.find()) return null;
-        boolean bank = addr != null && addr.toLowerCase(Locale.ROOT).contains("izbank");
-        if (!bank && !Pattern.compile("\\d+-\\d+-\\d+-\\d+").matcher(t).find()) return null;
+        boolean bank = false;
+        if (addr != null) {
+            bank = addr.toLowerCase(Locale.ROOT).contains("izbank");
+        }
+        Pattern acc = Pattern.compile("\\d+-\\d+-\\d+-\\d+");
+        if (!bank && !acc.matcher(t).find()) return null;
         String digits = m.group(1).replaceAll("[^0-9]", "");
         if (digits.isEmpty()) return null;
-        long v = Math.round(Long.parseLong(digits) / 10.0);
-        return String.format(Locale.US, "%,d", v);
+        return Long.valueOf(Math.round(Long.parseLong(digits) / 10.0));
     }
 
-    static void save(Context c, String v) {
-        c.getSharedPreferences("b", 0).edit().putString("v", v).apply();
+    static void save(Context c, long v) {
+        c.getSharedPreferences("b", 0).edit().putLong("t", v).apply();
+    }
+
+    static String show(Context c) {
+        long v = c.getSharedPreferences("b", 0).getLong("t", -1);
+        if (v < 0) return "---";
+        String s = String.format(Locale.US, "%,d", v);
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch >= '0' && ch <= '9') {
+                b.append((char) ('\u06F0' + (ch - '0')));
+            } else {
+                b.append(ch);
+            }
+        }
+        b.append(" \u062A\u0648\u0645\u0627\u0646");
+        return b.toString();
     }
 
     static void scan(Context c) {
-        try (Cursor cur = c.getContentResolver().query(Uri.parse("content://sms/inbox"),
-                new String[]{"address", "body"}, null, null, "date DESC LIMIT 100")) {
+        Uri u = Uri.parse("content://sms/inbox");
+        String[] cols = new String[]{"address", "body"};
+        try (Cursor cur = c.getContentResolver().query(
+                u, cols, null, null, "date DESC LIMIT 100")) {
             while (cur != null && cur.moveToNext()) {
-                String v = parse(cur.getString(0), cur.getString(1));
+                Long v = parse(cur.getString(0), cur.getString(1));
                 if (v != null) {
                     save(c, v);
                     return;
@@ -250,13 +264,14 @@ public class Core {
 
     static void render(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
-        int[] ids = m.getAppWidgetIds(new ComponentName(c, Widget.class));
+        ComponentName cn = new ComponentName(c, Widget.class);
+        int[] ids = m.getAppWidgetIds(cn);
         if (ids.length == 0) return;
-        String v = c.getSharedPreferences("b", 0).getString("v", "---");
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
-        rv.setTextViewText(R.id.price, v);
-        PendingIntent pi = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class),
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        rv.setTextViewText(R.id.price, show(c));
+        Intent in = new Intent(c, MainActivity.class);
+        int fl = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
+        PendingIntent pi = PendingIntent.getActivity(c, 0, in, fl);
         rv.setOnClickPendingIntent(R.id.root, pi);
         m.updateAppWidget(ids, rv);
     }
@@ -281,7 +296,7 @@ public class Core {
                 StringBuilder body = new StringBuilder();
                 String addr = ms[0].getOriginatingAddress();
                 for (SmsMessage s : ms) body.append(s.getMessageBody());
-                String v = parse(addr, body.toString());
+                Long v = parse(addr, body.toString());
                 if (v != null) {
                     save(c, v);
                     render(c);
@@ -294,3 +309,26 @@ public class Core {
 EOF
 
 find . -type f -exec sed -i 's/\r$//; s/^[[:space:]]*//' {} +
+
+# Download the Vazirmatn font (optional: if it fails, the default font is used)
+F=app/src/main/res/font/vazirmatn.ttf
+mkdir -p app/src/main/res/font
+OK=0
+for U in \
+  "https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-Bold.ttf" \
+  "https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf" \
+  "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@master/fonts/ttf/Vazirmatn-Bold.ttf"
+do
+  if curl -fsSL --max-time 60 -o "$F" "$U"; then
+    H=$(head -c4 "$F" | od -An -tx1 | tr -d ' \n')
+    if [ "$H" = "00010000" ]; then OK=1; break; fi
+  fi
+done
+if [ "$OK" = "1" ]; then
+  echo "FONT OK"
+  sed -i 's|^android:id="@+id/price"$|&\nandroid:fontFamily="@font/vazirmatn"|' app/src/main/res/layout/widget.xml
+else
+  echo "FONT DOWNLOAD FAILED - using default font"
+  rm -f "$F"
+  rmdir app/src/main/res/font
+fi
