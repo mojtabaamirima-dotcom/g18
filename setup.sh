@@ -150,9 +150,7 @@ public class MainActivity extends Activity {
         t = new TextView(this);
         t.setTextSize(18);
         t.setPadding(48, 96, 48, 48);
-        setContent
-
-View(t);
+        setContentView(t);
         requestPermissions(new String[]{Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS}, 1);
     }
 
@@ -174,7 +172,13 @@ View(t);
         }
         Core.render(this);
         String v = getSharedPreferences("b", 0).getString("v", "---");
-        t.setText("مانده فعلی: " + v + "\n\nاجازه خواندن پیامک را بدهید، بعد روی صفحه اصلی نگه دارید، Widgets را بزنید و Balance Widget را اضافه کنید.\n\nبا هر پیامک جدید بانک، ویجت خودکار آپدیت می‌شود. برای بروزرسانی دستی روی ویجت بزنید.");
+        String msg = "مانده فعلی: " + v + "\n\n";
+        msg += "اجازه خواندن پیامک را بدهید.\n";
+        msg += "بعد روی صفحه اصلی نگه دارید و Widgets را بزنید.\n";
+        msg += "ویجت Balance Widget را اضافه کنید.\n\n";
+        msg += "با هر پیامک جدید بانک ویجت خودکار آپدیت می‌شود.\n";
+        msg += "برای بروزرسانی دستی روی ویجت بزنید.";
+        t.setText(msg);
     }
 }
 EOF
@@ -214,7 +218,9 @@ public class Core {
     static String parse(String addr, String body) {
         if (body == null) return null;
         String t = norm(body);
-        Matcher m = Pattern.compile("\u0645\u0627\u0646\u062F\u0647[^0-9]*([0-9][0-9,\u066C\u060C]*)").matcher(t);
+        String word = "\u0645\u0627\u0646\u062F\u0647";
+        String rx = word + "[^0-9]*([0-9][0-9,\u066C\u060C]*)";
+        Matcher m = Pattern.compile(rx).matcher(t);
         if (!m.find()) return null;
         boolean bank = addr != null && addr.toLowerCase(Locale.ROOT).contains("izbank");
         if (!bank && !Pattern.compile("\\d+-\\d+-\\d+-\\d+").matcher(t).find()) return null;
@@ -258,9 +264,7 @@ public class Core {
     public static class Widget extends AppWidgetProvider {
         @Override
         public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-            try
-
-{
+            try {
                 scan(c);
             } catch (Exception e) {
             }
