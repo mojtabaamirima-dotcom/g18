@@ -214,4 +214,5 @@ y();
         }
     }
 }
+find . -type f -exec sed -i 's/\r$//; s/^[[:space:]]*//' {} +
 EOF
