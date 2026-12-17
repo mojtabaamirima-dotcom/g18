@@ -47,8 +47,8 @@ android {
         applicationId 'com.bal.widget'
         minSdk 26
         targetSdk 34
-        versionCode 5
-        versionName '3.0'
+        versionCode 6
+        versionName '3.1'
     }
 }
 tasks.withType(JavaCompile).configureEach {
@@ -109,7 +109,7 @@ cat > app/src/main/res/xml/widget_info.xml <<'EOF'
 android:minWidth="180dp"
 android:minHeight="110dp"
 android:minResizeWidth="110dp"
-android:minResizeHeight="60dp"
+android:minResizeHeight="40dp"
 android:targetCellWidth="3"
 android:targetCellHeight="2"
 android:updatePeriodMillis="1800000"
@@ -147,41 +147,25 @@ android:shape="rectangle">
 </shape>
 EOF
 
-# ---- battery frames shown while refreshing ----
-for k in 0 1 2 3 4; do
-  {
-  echo '<vector xmlns:android="http://schemas.android.com/apk/res/android"'
-  echo 'android:width="48dp" android:height="32dp"'
-  echo 'android:viewportWidth="48" android:viewportHeight="32">'
-  echo '<path android:fillColor="#B3000000" android:pathData="M8,0H40A8,8 0 0 1 48,8V24A8,8 0 0 1 40,32H8A8,8 0 0 1 0,24V8A8,8 0 0 1 8,0Z"/>'
-  echo '<path android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:fillColor="#00000000" android:pathData="M9,8H34V24H9Z"/>'
-  echo '<path android:fillColor="#FFFFFF" android:pathData="M35,13H38V19H35Z"/>'
-  i=0
-  while [ $i -lt $k ]; do
-    x=$((11 + i * 6))
-    y=$((x + 4))
-    echo "<path android:fillColor=\"#FFFFFF\" android:pathData=\"M${x},10H${y}V22H${x}Z\"/>"
-    i=$((i + 1))
-  done
-  echo '</vector>'
-  } > app/src/main/res/drawable/bat$k.xml
-done
-
 cat > app/src/main/res/layout/widget.xml <<'EOF'
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
 android:id="@+id/root"
 android:layout_width="match_parent"
-android:layout_height="match_parent"
+android:layout_height="match_parent">
+<FrameLayout
+android:id="@+id/card"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_gravity="center_vertical"
 android:background="@drawable/bg0">
 <LinearLayout
 android:layout_width="match_parent"
-android:layout_height="match_parent"
+android:layout_height="wrap_content"
 android:orientation="vertical">
 <LinearLayout
 android:id="@+id/bal"
 android:layout_width="match_parent"
-android:layout_height="0dp"
-android:layout_weight="1"
+android:layout_height="wrap_content"
 android:orientation="vertical"
 android:paddingLeft="14dp"
 android:paddingRight="14dp"
@@ -190,8 +174,7 @@ android:paddingBottom="6dp">
 <LinearLayout
 android:id="@+id/r_iz"
 android:layout_width="match_parent"
-android:layout_height="0dp"
-android:layout_weight="1"
+android:layout_height="30dp"
 android:orientation="vertical">
 <FrameLayout
 android:id="@+id/dv_iz"
@@ -205,8 +188,8 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
-android:layout_width="22dp"
-android:layout_height="22dp"
+android:layout_width="20dp"
+android:layout_height="20dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -215,21 +198,20 @@ android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
 android:layout_marginLeft="8dp"
-android:text="..."
+android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
-android:autoSizeMinTextSize="9sp"
-android:autoSizeMaxTextSize="22sp"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
 android:gravity="center_vertical|end"/>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_me"
 android:layout_width="match_parent"
-android:layout_height="0dp"
-android:layout_weight="1"
+android:layout_height="30dp"
 android:orientation="vertical">
 <FrameLayout
 android:id="@+id/dv_me"
@@ -243,8 +225,8 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
-android:layout_width="22dp"
-android:layout_height="22dp"
+android:layout_width="20dp"
+android:layout_height="20dp"
 android:src="@drawable/logo_melli"
 android:scaleType="fitCenter"/>
 <TextView
@@ -253,21 +235,20 @@ android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
 android:layout_marginLeft="8dp"
-android:text="..."
+android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
-android:autoSizeMinTextSize="9sp"
-android:autoSizeMaxTextSize="22sp"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
 android:gravity="center_vertical|end"/>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_ml"
 android:layout_width="match_parent"
-android:layout_height="0dp"
-android:layout_weight="1"
+android:layout_height="30dp"
 android:orientation="vertical">
 <FrameLayout
 android:id="@+id/dv_ml"
@@ -281,8 +262,8 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
-android:layout_width="22dp"
-android:layout_height="22dp"
+android:layout_width="20dp"
+android:layout_height="20dp"
 android:src="@drawable/logo_mellat"
 android:scaleType="fitCenter"/>
 <TextView
@@ -291,21 +272,20 @@ android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
 android:layout_marginLeft="8dp"
-android:text="..."
+android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
-android:autoSizeMinTextSize="9sp"
-android:autoSizeMaxTextSize="22sp"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
 android:gravity="center_vertical|end"/>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_tot"
 android:layout_width="match_parent"
-android:layout_height="0dp"
-android:layout_weight="1"
+android:layout_height="30dp"
 android:orientation="vertical">
 <FrameLayout
 android:id="@+id/dv_tot"
@@ -319,8 +299,8 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
-android:layout_width="22dp"
-android:layout_height="22dp"
+android:layout_width="20dp"
+android:layout_height="20dp"
 android:src="@drawable/logo_tot"
 android:scaleType="fitCenter"/>
 <TextView
@@ -329,13 +309,13 @@ android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
 android:layout_marginLeft="8dp"
-android:text="..."
+android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
-android:autoSizeMinTextSize="9sp"
-android:autoSizeMaxTextSize="22sp"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
 android:gravity="center_vertical|end"/>
 </LinearLayout>
 </LinearLayout>
@@ -343,7 +323,7 @@ android:gravity="center_vertical|end"/>
 <LinearLayout
 android:id="@+id/strip"
 android:layout_width="match_parent"
-android:layout_height="34dp"
+android:layout_height="32dp"
 android:orientation="horizontal"
 android:gravity="center_vertical"
 android:background="@drawable/strip"
@@ -360,14 +340,14 @@ android:gravity="center">
 android:id="@+id/v_g"
 android:layout_width="wrap_content"
 android:layout_height="wrap_content"
-android:text="..."
+android:text="-"
 android:textColor="#FFFFFF"
-android:textSize="15sp"
+android:textSize="13sp"
 android:textStyle="bold"
 android:maxLines="1"/>
 <ImageView
-android:layout_width="24dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="18dp"
 android:layout_marginLeft="6dp"
 android:src="@drawable/gold_bars"
 android:scaleType="fitCenter"/>
@@ -383,9 +363,9 @@ android:gravity="center">
 android:id="@+id/v_d"
 android:layout_width="wrap_content"
 android:layout_height="wrap_content"
-android:text="..."
+android:text="-"
 android:textColor="#FFFFFF"
-android:textSize="15sp"
+android:textSize="13sp"
 android:textStyle="bold"
 android:maxLines="1"/>
 <TextView
@@ -394,18 +374,18 @@ android:layout_height="wrap_content"
 android:layout_marginLeft="4dp"
 android:text="$"
 android:textColor="#FFD54F"
-android:textSize="16sp"
+android:textSize="14sp"
 android:textStyle="bold"/>
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>
 <ImageView
-android:id="@+id/refresh"
-android:layout_width="48dp"
-android:layout_height="32dp"
-android:layout_gravity="center"
-android:src="@drawable/bat0"
+android:id="@+id/glow"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitXY"
 android:visibility="gone"/>
+</FrameLayout>
 </FrameLayout>
 EOF
 
@@ -512,6 +492,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -545,15 +526,24 @@ public class ConfigActivity extends Activity {
                 "موجودی حساب ایران زمین",
                 "موجودی حساب ملی",
                 "موجودی حساب ملت",
-                "مجموع نقدینگی (جمع همه حساب‌ها)",
+                "مجموع نقدینگی (حداقل دو بانک)",
                 "قیمت طلای ۱۸ عیار",
                 "قیمت دلار"};
+        CompoundButton.OnCheckedChangeListener lis =
+                new CompoundButton.OnCheckedChangeListener() {
+                    @Override
+                    public void onCheckedChanged(CompoundButton v, boolean on) {
+                        upd();
+                    }
+                };
         for (int k = 0; k < 6; k++) {
             cb[k] = new CheckBox(this);
             cb[k].setText(names[k]);
             cb[k].setChecked((mask & (1 << k)) != 0);
+            if (k < 3) cb[k].setOnCheckedChangeListener(lis);
             ll.addView(cb[k]);
         }
+        upd();
         TextView h2 = new TextView(this);
         h2.setText("\nرنگ پس‌زمینه");
         h2.setTextSize(19);
@@ -582,11 +572,26 @@ public class ConfigActivity extends Activity {
         setContentView(sv);
     }
 
+    void upd() {
+        int n = 0;
+        for (int k = 0; k < 3; k++) {
+            if (cb[k] != null && cb[k].isChecked()) n++;
+        }
+        if (cb[3] == null) return;
+        if (n < 2) {
+            cb[3].setChecked(false);
+            cb[3].setEnabled(false);
+        } else {
+            cb[3].setEnabled(true);
+        }
+    }
+
     void save() {
         int mask = 0;
         for (int k = 0; k < 6; k++) {
             if (cb[k].isChecked()) mask |= (1 << k);
         }
+        mask = Core.fixMask(mask);
         int col = rg.getCheckedRadioButtonId() - 100;
         if (col < 0) col = 0;
         SharedPreferences.Editor e = getSharedPreferences("w", 0).edit();
@@ -624,8 +629,15 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.IBinder;
 import android.provider.Telephony;
 import android.telephony.SmsMessage;
@@ -651,9 +663,6 @@ public class Core {
     static final int[] BG = new int[]{
             R.drawable.bg0, R.drawable.bg1, R.drawable.bg2, R.drawable.bg3,
             R.drawable.bg4, R.drawable.bg5, R.drawable.bg6};
-    static final int[] BAT = new int[]{
-            R.drawable.bat0, R.drawable.bat1, R.drawable.bat2,
-            R.drawable.bat3, R.drawable.bat4};
 
     static class Rec {
         String bank;
@@ -755,7 +764,7 @@ public class Core {
     }
 
     static String fmt(long v) {
-        if (v < 0) return "---";
+        if (v < 0) return "-";
         return fa(v);
     }
 
@@ -861,18 +870,49 @@ public class Core {
         }
     }
 
+    static int fixMask(int mask) {
+        if (Integer.bitCount(mask & 7) < 2) mask &= ~8;
+        return mask;
+    }
+
+    static int cardH(int mask) {
+        int n = Integer.bitCount(mask & 15);
+        int h = 0;
+        if (n > 0) h += n * 30 + 12;
+        if ((mask & 48) != 0) h += 32;
+        return h;
+    }
+
+    static int widthDp(Context c, int id) {
+        Bundle o = AppWidgetManager.getInstance(c).getAppWidgetOptions(id);
+        int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
+        if (w < 60) w = 250;
+        return w;
+    }
+
     static RemoteViews build(Context c, int id) {
         SharedPreferences w = c.getSharedPreferences("w", 0);
-        int mask = w.getInt("m" + id, 63);
+        int mask = fixMask(w.getInt("m" + id, 63));
         int col = w.getInt("c" + id, 0);
         if (col < 0 || col >= BG.length) col = 0;
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
-        rv.setInt(R.id.root, "setBackgroundResource", BG[col]);
+        rv.setInt(R.id.card, "setBackgroundResource", BG[col]);
         int[] rows = new int[]{R.id.r_iz, R.id.r_me, R.id.r_ml, R.id.r_tot};
         int[] dvs = new int[]{R.id.dv_iz, R.id.dv_me, R.id.dv_ml, R.id.dv_tot};
         int[] vals = new int[]{R.id.v_iz, R.id.v_me, R.id.v_ml, R.id.v_tot};
         long[] data = new long[]{
-                sum(c, "iz"), sum(c, "me"), sum(c, "ml"), total(c)};
+                sum(c, "iz"), sum(c, "me"), sum(c, "ml"), -1};
+        boolean ok = true;
+        long s = 0;
+        for (int k = 0; k < 3; k++) {
+            if ((mask & (1 << k)) == 0) continue;
+            if (data[k] < 0) {
+                ok = false;
+            } else {
+                s += data[k];
+            }
+        }
+        if (ok) data[3] = s;
         boolean first = true;
         for (int k = 0; k < 4; k++) {
             boolean on = (mask & (1 << k)) != 0;
@@ -891,13 +931,14 @@ public class Core {
         rv.setViewVisibility(R.id.d_item, d ? View.VISIBLE : View.GONE);
         rv.setTextViewText(R.id.v_g, fmt(get(c, "g")));
         long dl = get(c, "d");
-        rv.setTextViewText(R.id.v_d, dl < 0 ? "---" : fa1(dl / 1000.0));
-        rv.setViewVisibility(R.id.refresh, View.GONE);
+        rv.setTextViewText(R.id.v_d, dl < 0 ? "-" : fa1(dl / 1000.0));
+        rv.setViewVisibility(R.id.glow, View.GONE);
         Intent ri = new Intent(c, Widget.class);
         ri.setAction(ACT);
         int fl = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
         PendingIntent pi = PendingIntent.getBroadcast(c, id, ri, fl);
         rv.setOnClickPendingIntent(R.id.root, pi);
+        rv.setOnClickPendingIntent(R.id.card, pi);
         return rv;
     }
 
@@ -909,15 +950,49 @@ public class Core {
         }
     }
 
-    static void frame(Context c, int k) {
+    static Bitmap glow(int wdp, int hdp, float ang, float dens) {
+        float s = dens / 2f;
+        int w = Math.max(8, Math.round(wdp * s));
+        int h = Math.max(8, Math.round(hdp * s));
+        Bitmap bm = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bm);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);
+        int[] cols = new int[]{
+                0x00FFFFFF, 0x00FFFFFF, 0x66FFFFFF, 0xE6FFFFFF, 0x00FFFFFF};
+        float[] pos = new float[]{0f, 0.5f, 0.8f, 0.97f, 1f};
+        SweepGradient sg = new SweepGradient(w / 2f, h / 2f, cols, pos);
+        Matrix mx = new Matrix();
+        mx.setRotate(ang, w / 2f, h / 2f);
+        sg.setLocalMatrix(mx);
+        p.setShader(sg);
+        float rad = 24f * s;
+        float sw = 3f * s;
+        RectF r = new RectF(sw, sw, w - sw, h - sw);
+        p.setStrokeWidth(sw * 3f);
+        p.setAlpha(70);
+        cv.drawRoundRect(r, rad, rad, p);
+        p.setStrokeWidth(sw);
+        p.setAlpha(255);
+        cv.drawRoundRect(r, rad, rad, p);
+        return bm;
+    }
+
+    static void frame(Context c, float ang) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         ComponentName cn = new ComponentName(c, Widget.class);
-        int[] ids = m.getAppWidgetIds(cn);
-        if (ids.length == 0) return;
-        RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
-        rv.setViewVisibility(R.id.refresh, View.VISIBLE);
-        rv.setImageViewResource(R.id.refresh, BAT[k]);
-        m.partiallyUpdateAppWidget(ids, rv);
+        float dens = c.getResources().getDisplayMetrics().density;
+        SharedPreferences w = c.getSharedPreferences("w", 0);
+        for (int id : m.getAppWidgetIds(cn)) {
+            int mask = fixMask(w.getInt("m" + id, 63));
+            int hd = cardH(mask);
+            if (hd == 0) continue;
+            Bitmap bm = glow(widthDp(c, id), hd, ang, dens);
+            RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
+            rv.setViewVisibility(R.id.glow, View.VISIBLE);
+            rv.setImageViewBitmap(R.id.glow, bm);
+            m.partiallyUpdateAppWidget(id, rv);
+        }
     }
 
     static void refreshAnim(final Context c) throws Exception {
@@ -943,9 +1018,9 @@ public class Core {
             long el = System.currentTimeMillis() - t0;
             if (done.get() && el > 1500) break;
             if (el > 8000) break;
-            frame(c, k % 5);
+            frame(c, (k * 30) % 360);
             k++;
-            Thread.sleep(300);
+            Thread.sleep(100);
         }
         render(c);
     }
@@ -1109,26 +1184,247 @@ find . -type f -exec sed -i 's/\r$//; s/^[[:space:]]*//' {} +
 
 # ---- icons (small PNGs with transparent background, embedded) ----
 base64 -d > app/src/main/res/drawable-nodpi/logo_iz.png <<'EOF'
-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
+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
+0abLZDZeu3EAAAAASUVORK5CYII=
 EOF
 base64 -d > app/src/main/res/drawable-nodpi/logo_melli.png <<'EOF'
 iVBORw0KGgoAAAANSUhEUgAAAEUAAABgCAYAAABL7L+sAAA4OUlEQVR42uWcd3hVZdb2f8+z9z41
@@ -1775,13 +2071,27 @@ OK=0
 for U in \
   "https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-Bold.ttf" \
   "https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf" \
-  "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@master/fonts/ttf/Vazirmatn-Bold.ttf"
+  "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@master/fonts/ttf/Vazirmatn-Bold.ttf" \
+  "https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Bold.ttf" \
+  "https://unpkg.com/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-Bold.ttf"
 do
   if curl -fsSL --max-time 60 -o "$F" "$U"; then
     H=$(head -c4 "$F" | od -An -tx1 | tr -d ' \n')
     if [ "$H" = "00010000" ]; then OK=1; break; fi
   fi
 done
+if [ "$OK" != "1" ]; then
+  (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-vazirmatn) >/dev/null 2>&1 || true
+  G=$(find /usr/share/fonts -iname '*vazirmatn*.ttf' 2>/dev/null | grep -i bold | head -1 || true)
+  if [ -z "$G" ]; then
+    G=$(find /usr/share/fonts -iname '*vazirmatn*.ttf' 2>/dev/null | head -1 || true)
+  fi
+  if [ -n "$G" ]; then
+    cp "$G" "$F"
+    H=$(head -c4 "$F" | od -An -tx1 | tr -d ' \n')
+    if [ "$H" = "00010000" ]; then OK=1; fi
+  fi
+fi
 if [ "$OK" = "1" ]; then
   echo "FONT OK"
   sed -i 's|^android:textColor=.*$|&\nandroid:fontFamily="@font/vazirmatn"|' app/src/main/res/layout/widget.xml
