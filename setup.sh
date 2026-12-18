@@ -47,8 +47,8 @@ android {
         applicationId 'com.bal.widget'
         minSdk 26
         targetSdk 34
-        versionCode 8
-        versionName '3.3'
+        versionCode 9
+        versionName '3.4'
     }
 }
 tasks.withType(JavaCompile).configureEach {
@@ -172,12 +172,13 @@ android:paddingRight="14dp"
 android:paddingTop="6dp"
 android:paddingBottom="6dp">
 <LinearLayout
-android:id="@+id/r_iz"
+android:id="@+id/r_0"
 android:layout_width="match_parent"
 android:layout_height="30dp"
-android:orientation="vertical">
+android:orientation="vertical"
+android:visibility="gone">
 <FrameLayout
-android:id="@+id/dv_iz"
+android:id="@+id/dv_0"
 android:layout_width="match_parent"
 android:layout_height="1dp"
 android:background="#33FFFFFF"/>
@@ -188,12 +189,23 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
+android:id="@+id/lg_0"
 android:layout_width="20dp"
 android:layout_height="20dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
-android:id="@+id/v_iz"
+android:id="@+id/ix_0"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_0"
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
@@ -209,12 +221,13 @@ android:gravity="center_vertical|end"/>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
-android:id="@+id/r_me"
+android:id="@+id/r_1"
 android:layout_width="match_parent"
 android:layout_height="30dp"
-android:orientation="vertical">
+android:orientation="vertical"
+android:visibility="gone">
 <FrameLayout
-android:id="@+id/dv_me"
+android:id="@+id/dv_1"
 android:layout_width="match_parent"
 android:layout_height="1dp"
 android:background="#33FFFFFF"/>
@@ -225,12 +238,23 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
+android:id="@+id/lg_1"
 android:layout_width="20dp"
 android:layout_height="20dp"
-android:src="@drawable/logo_melli"
+android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
-android:id="@+id/v_me"
+android:id="@+id/ix_1"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_1"
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
@@ -246,12 +270,13 @@ android:gravity="center_vertical|end"/>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
-android:id="@+id/r_ml"
+android:id="@+id/r_2"
 android:layout_width="match_parent"
 android:layout_height="30dp"
-android:orientation="vertical">
+android:orientation="vertical"
+android:visibility="gone">
 <FrameLayout
-android:id="@+id/dv_ml"
+android:id="@+id/dv_2"
 android:layout_width="match_parent"
 android:layout_height="1dp"
 android:background="#33FFFFFF"/>
@@ -262,12 +287,23 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
+android:id="@+id/lg_2"
 android:layout_width="20dp"
 android:layout_height="20dp"
-android:src="@drawable/logo_mellat"
+android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
-android:id="@+id/v_ml"
+android:id="@+id/ix_2"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_2"
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
@@ -283,12 +319,13 @@ android:gravity="center_vertical|end"/>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
-android:id="@+id/r_tot"
+android:id="@+id/r_3"
 android:layout_width="match_parent"
 android:layout_height="30dp"
-android:orientation="vertical">
+android:orientation="vertical"
+android:visibility="gone">
 <FrameLayout
-android:id="@+id/dv_tot"
+android:id="@+id/dv_3"
 android:layout_width="match_parent"
 android:layout_height="1dp"
 android:background="#33FFFFFF"/>
@@ -299,12 +336,317 @@ android:layout_weight="1"
 android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
+android:id="@+id/lg_3"
 android:layout_width="20dp"
 android:layout_height="20dp"
-android:src="@drawable/logo_tot"
+android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
-android:id="@+id/v_tot"
+android:id="@+id/ix_3"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_3"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:layout_marginLeft="8dp"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
+android:gravity="center_vertical|end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/r_4"
+android:layout_width="match_parent"
+android:layout_height="30dp"
+android:orientation="vertical"
+android:visibility="gone">
+<FrameLayout
+android:id="@+id/dv_4"
+android:layout_width="match_parent"
+android:layout_height="1dp"
+android:background="#33FFFFFF"/>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:id="@+id/lg_4"
+android:layout_width="20dp"
+android:layout_height="20dp"
+android:src="@drawable/logo_iz"
+android:scaleType="fitCenter"/>
+<TextView
+android:id="@+id/ix_4"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_4"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:layout_marginLeft="8dp"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
+android:gravity="center_vertical|end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/r_5"
+android:layout_width="match_parent"
+android:layout_height="30dp"
+android:orientation="vertical"
+android:visibility="gone">
+<FrameLayout
+android:id="@+id/dv_5"
+android:layout_width="match_parent"
+android:layout_height="1dp"
+android:background="#33FFFFFF"/>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:id="@+id/lg_5"
+android:layout_width="20dp"
+android:layout_height="20dp"
+android:src="@drawable/logo_iz"
+android:scaleType="fitCenter"/>
+<TextView
+android:id="@+id/ix_5"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_5"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:layout_marginLeft="8dp"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
+android:gravity="center_vertical|end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/r_6"
+android:layout_width="match_parent"
+android:layout_height="30dp"
+android:orientation="vertical"
+android:visibility="gone">
+<FrameLayout
+android:id="@+id/dv_6"
+android:layout_width="match_parent"
+android:layout_height="1dp"
+android:background="#33FFFFFF"/>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:id="@+id/lg_6"
+android:layout_width="20dp"
+android:layout_height="20dp"
+android:src="@drawable/logo_iz"
+android:scaleType="fitCenter"/>
+<TextView
+android:id="@+id/ix_6"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_6"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:layout_marginLeft="8dp"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
+android:gravity="center_vertical|end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/r_7"
+android:layout_width="match_parent"
+android:layout_height="30dp"
+android:orientation="vertical"
+android:visibility="gone">
+<FrameLayout
+android:id="@+id/dv_7"
+android:layout_width="match_parent"
+android:layout_height="1dp"
+android:background="#33FFFFFF"/>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:id="@+id/lg_7"
+android:layout_width="20dp"
+android:layout_height="20dp"
+android:src="@drawable/logo_iz"
+android:scaleType="fitCenter"/>
+<TextView
+android:id="@+id/ix_7"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_7"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:layout_marginLeft="8dp"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
+android:gravity="center_vertical|end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/r_8"
+android:layout_width="match_parent"
+android:layout_height="30dp"
+android:orientation="vertical"
+android:visibility="gone">
+<FrameLayout
+android:id="@+id/dv_8"
+android:layout_width="match_parent"
+android:layout_height="1dp"
+android:background="#33FFFFFF"/>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:id="@+id/lg_8"
+android:layout_width="20dp"
+android:layout_height="20dp"
+android:src="@drawable/logo_iz"
+android:scaleType="fitCenter"/>
+<TextView
+android:id="@+id/ix_8"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_8"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:layout_marginLeft="8dp"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="8sp"
+android:autoSizeMaxTextSize="15sp"
+android:gravity="center_vertical|end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/r_9"
+android:layout_width="match_parent"
+android:layout_height="30dp"
+android:orientation="vertical"
+android:visibility="gone">
+<FrameLayout
+android:id="@+id/dv_9"
+android:layout_width="match_parent"
+android:layout_height="1dp"
+android:background="#33FFFFFF"/>
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<ImageView
+android:id="@+id/lg_9"
+android:layout_width="20dp"
+android:layout_height="20dp"
+android:src="@drawable/logo_iz"
+android:scaleType="fitCenter"/>
+<TextView
+android:id="@+id/ix_9"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginLeft="3dp"
+android:text=""
+android:textColor="#FFFFFF"
+android:textSize="10sp"
+android:textStyle="bold"
+android:visibility="gone"/>
+<TextView
+android:id="@+id/v_9"
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
@@ -404,6 +746,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.util.ArrayList;
 
 public class MainActivity extends Activity {
     LinearLayout box;
@@ -453,9 +796,10 @@ public class MainActivity extends Activity {
         for (int k = 0; k < 3; k++) {
             String bk = Core.BANKS[k];
             msg += nm[k] + ": " + Core.fmt(Core.sum(this, bk)) + "\n";
-            String inf = Core.info(this, bk);
-            if (inf.isEmpty()) inf = "پیامکی از این بانک پیدا نشد";
-            msg += inf + "\n\n";
+            ArrayList<String> ac = Core.accts(this, bk);
+            if (ac.isEmpty()) msg += "پیامکی از این بانک پیدا نشد\n";
+            for (String a : ac) msg += Core.accInfo(this, bk, a) + "\n";
+            msg += "\n";
         }
         msg += "طلا ۱۸: " + Core.fmt(Core.get(this, "g")) + "\n\n";
         msg += "برای تغییر رنگ و اطلاعات نمایشی، دکمه‌ی تنظیمات ویجت را بزنید.";
@@ -499,10 +843,12 @@ EOF
 cat > app/src/main/java/com/bal/widget/ConfigActivity.java <<'EOF'
 package com.bal.widget;
 
+import android.Manifest;
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -513,10 +859,12 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.util.ArrayList;
 
 public class ConfigActivity extends Activity {
     int wid;
     CheckBox[] cb = new CheckBox[6];
+    RadioGroup[] sg = new RadioGroup[3];
     RadioGroup rg;
 
     @Override
@@ -525,9 +873,15 @@ public class ConfigActivity extends Activity {
         setResult(RESULT_CANCELED);
         Intent it = getIntent();
         wid = it.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+        try {
+            int g = checkSelfPermission(Manifest.permission.READ_SMS);
+            if (g == PackageManager.PERMISSION_GRANTED) Core.scan(this);
+        } catch (Exception e) {
+        }
         SharedPreferences w = getSharedPreferences("w", 0);
         int mask = w.getInt("m" + wid, 63);
         int col = w.getInt("c" + wid, 0);
+        int sepm = w.getInt("s" + wid, 0);
         ScrollView sv = new ScrollView(this);
         LinearLayout ll = new LinearLayout(this);
         ll.setOrientation(LinearLayout.VERTICAL);
@@ -559,6 +913,34 @@ public class ConfigActivity extends Activity {
             ll.addView(cb[k]);
         }
         upd();
+        String[] bn = new String[]{"ایران زمین", "ملی", "ملت"};
+        for (int k = 0; k < 3; k++) {
+            String bk = Core.BANKS[k];
+            ArrayList<String> ac = Core.accts(this, bk);
+            if (ac.size() < 2) continue;
+            TextView th = new TextView(this);
+            String txt = "\n" + bn[k] + ": " + Core.digits(String.valueOf(ac.size()));
+            txt += " سپرده شناسایی شد\n";
+            for (int j = 0; j < ac.size(); j++) {
+                String a = ac.get(j);
+                txt += Core.digits(String.valueOf(j + 1)) + ") " + a + " : ";
+                txt += Core.fmt(Core.accVal(this, bk, a)) + "\n";
+            }
+            th.setText(txt);
+            ll.addView(th);
+            sg[k] = new RadioGroup(this);
+            RadioButton r1 = new RadioButton(this);
+            r1.setText("جمع همه سپرده‌ها و نمایش یک عدد");
+            r1.setId(300 + k * 2);
+            RadioButton r2 = new RadioButton(this);
+            r2.setText("مانده هر سپرده جدا، با شماره ۱ و ۲ و ...");
+            r2.setId(301 + k * 2);
+            sg[k].addView(r1);
+            sg[k].addView(r2);
+            boolean sep = (sepm & (1 << k)) != 0;
+            sg[k].check(sep ? 301 + k * 2 : 300 + k * 2);
+            ll.addView(sg[k]);
+        }
         TextView h2 = new TextView(this);
         h2.setText("\nرنگ پس‌زمینه");
         h2.setTextSize(19);
@@ -607,10 +989,17 @@ public class ConfigActivity extends Activity {
             if (cb[k].isChecked()) mask |= (1 << k);
         }
         mask = Core.fixMask(mask);
+        int sepm = 0;
+        for (int k = 0; k < 3; k++) {
+            if (sg[k] != null && sg[k].getCheckedRadioButtonId() == 301 + k * 2) {
+                sepm |= (1 << k);
+            }
+        }
         int col = rg.getCheckedRadioButtonId() - 100;
         if (col < 0) col = 0;
         SharedPreferences.Editor e = getSharedPreferences("w", 0).edit();
         e.putInt("m" + wid, mask);
+        e.putInt("s" + wid, sepm);
         e.putInt("c" + wid, col);
         e.apply();
         Core.render(this);
@@ -662,6 +1051,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -769,22 +1160,37 @@ public class Core {
 
     static void save(Context c, Rec r) {
         SharedPreferences.Editor ed = c.getSharedPreferences("b", 0).edit();
-        ed.putLong("L:" + r.bank, r.v);
-        ed.putString("S:" + r.bank, desc(r));
+        String k = r.bank + ":" + r.acct;
+        ed.putLong("a:" + k, r.v);
+        ed.putString("s:" + k, desc(r));
         ed.apply();
     }
 
-    static String info(Context c, String bank) {
-        return c.getSharedPreferences("b", 0).getString("S:" + bank, "");
+    static ArrayList<String> accts(Context c, String bank) {
+        Map<String, ?> all = c.getSharedPreferences("b", 0).getAll();
+        String pre = "a:" + bank + ":";
+        ArrayList<String> l = new ArrayList<String>();
+        for (String k : all.keySet()) {
+            if (k.startsWith(pre)) l.add(k.substring(pre.length()));
+        }
+        Collections.sort(l);
+        return l;
+    }
+
+    static long accVal(Context c, String bank, String acct) {
+        return c.getSharedPreferences("b", 0).getLong("a:" + bank + ":" + acct, -1);
+    }
+
+    static String accInfo(Context c, String bank, String acct) {
+        return c.getSharedPreferences("b", 0).getString("s:" + bank + ":" + acct, "");
     }
 
     static void clearAll(Context c) {
         SharedPreferences sp = c.getSharedPreferences("b", 0);
         SharedPreferences.Editor ed = sp.edit();
         for (String k : sp.getAll().keySet()) {
-            if (k.startsWith("a:") || k.startsWith("L:") || k.startsWith("S:")) {
-                ed.remove(k);
-            }
+            boolean old = k.startsWith("L:") || k.startsWith("S:");
+            if (k.startsWith("a:") || k.startsWith("s:") || old) ed.remove(k);
         }
         ed.apply();
     }
@@ -820,7 +1226,11 @@ public class Core {
     }
 
     static long sum(Context c, String bank) {
-        return c.getSharedPreferences("b", 0).getLong("L:" + bank, -1);
+        ArrayList<String> ac = accts(c, bank);
+        if (ac.isEmpty()) return -1;
+        long s = 0;
+        for (String a : ac) s += accVal(c, bank, a);
+        return s;
     }
 
     static long total(Context c) {
@@ -849,7 +1259,8 @@ public class Core {
                 Rec r = parse(cur.getString(0), cur.getString(1));
                 if (r == null) continue;
                 r.ts = cur.getLong(2);
-                if (!found.containsKey(r.bank)) found.put(r.bank, r);
+                String fk = r.bank + ":" + r.acct;
+                if (!found.containsKey(fk)) found.put(fk, r);
             }
         } catch (Exception e) {
             return;
@@ -918,12 +1329,70 @@ public class Core {
         return mask;
     }
 
-    static int cardH(int mask) {
-        int n = Integer.bitCount(mask & 15);
+    static int cardH(int nRows, int mask) {
         int h = 0;
-        if (n > 0) h += n * 30 + 12;
+        if (nRows > 0) h += nRows * 30 + 12;
         if ((mask & 48) != 0) h += 32;
         return h;
+    }
+
+    static class Row {
+        int logo;
+        String idx;
+        long v;
+    }
+
+    static void addRow(ArrayList<Row> out, int cap, int logo, String idx, long v) {
+        if (out.size() >= cap) return;
+        Row r = new Row();
+        r.logo = logo;
+        r.idx = idx;
+        r.v = v;
+        out.add(r);
+    }
+
+    static ArrayList<Row> rows(Context c, int id) {
+        SharedPreferences w = c.getSharedPreferences("w", 0);
+        int mask = fixMask(w.getInt("m" + id, 63));
+        int sepm = w.getInt("s" + id, 0);
+        int[] logos = new int[]{
+                R.drawable.logo_iz, R.drawable.logo_melli, R.drawable.logo_mellat};
+        ArrayList<Row> out = new ArrayList<Row>();
+        boolean totOn = (mask & 8) != 0;
+        int cap = totOn ? 9 : 10;
+        boolean ok = true;
+        long tsum = 0;
+        for (int k = 0; k < 3; k++) {
+            if ((mask & (1 << k)) == 0) continue;
+            ArrayList<String> ac = accts(c, BANKS[k]);
+            if (ac.isEmpty()) {
+                ok = false;
+                addRow(out, cap, logos[k], "", -1);
+                continue;
+            }
+            long bs = 0;
+            for (String a : ac) bs += accVal(c, BANKS[k], a);
+            tsum += bs;
+            boolean sep = ac.size() >= 2 && (sepm & (1 << k)) != 0;
+            if (sep) {
+                int n = 0;
+                for (String a : ac) {
+                    n++;
+                    String ix = digits(String.valueOf(n));
+                    addRow(out, cap, logos[k], ix, accVal(c, BANKS[k], a));
+                }
+            } else {
+                addRow(out, cap, logos[k], "", bs);
+            }
+        }
+        if (totOn) {
+            Row r = new Row();
+            r.logo = R.drawable.logo_tot;
+            r.idx = "";
+            r.v = ok ? tsum : -1;
+            out.add(r);
+        }
+        return out;
     }
 
     static int widthDp(Context c, int id) {
@@ -940,33 +1409,27 @@ public class Core {
         if (col < 0 || col >= BG.length) col = 0;
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
         rv.setInt(R.id.card, "setBackgroundResource", BG[col]);
-        int[] rows = new int[]{R.id.r_iz, R.id.r_me, R.id.r_ml, R.id.r_tot};
-        int[] dvs = new int[]{R.id.dv_iz, R.id.dv_me, R.id.dv_ml, R.id.dv_tot};
-        int[] vals = new int[]{R.id.v_iz, R.id.v_me, R.id.v_ml, R.id.v_tot};
-        long[] data = new long[]{
-                sum(c, "iz"), sum(c, "me"), sum(c, "ml"), -1};
-        boolean ok = true;
-        long s = 0;
-        for (int k = 0; k < 3; k++) {
-            if ((mask & (1 << k)) == 0) continue;
-            if (data[k] < 0) {
-                ok = false;
+        int[] rowIds = new int[]{R.id.r_0, R.id.r_1, R.id.r_2, R.id.r_3, R.id.r_4, R.id.r_5, R.id.r_6, R.id.r_7, R.id.r_8, R.id.r_9};
+        int[] dvs = new int[]{R.id.dv_0, R.id.dv_1, R.id.dv_2, R.id.dv_3, R.id.dv_4, R.id.dv_5, R.id.dv_6, R.id.dv_7, R.id.dv_8, R.id.dv_9};
+        int[] lgs = new int[]{R.id.lg_0, R.id.lg_1, R.id.lg_2, R.id.lg_3, R.id.lg_4, R.id.lg_5, R.id.lg_6, R.id.lg_7, R.id.lg_8, R.id.lg_9};
+        int[] ixs = new int[]{R.id.ix_0, R.id.ix_1, R.id.ix_2, R.id.ix_3, R.id.ix_4, R.id.ix_5, R.id.ix_6, R.id.ix_7, R.id.ix_8, R.id.ix_9};
+        int[] vals = new int[]{R.id.v_0, R.id.v_1, R.id.v_2, R.id.v_3, R.id.v_4, R.id.v_5, R.id.v_6, R.id.v_7, R.id.v_8, R.id.v_9};
+        ArrayList<Row> rs = rows(c, id);
+        for (int k = 0; k < rowIds.length; k++) {
+            if (k < rs.size()) {
+                Row r = rs.get(k);
+                rv.setViewVisibility(rowIds[k], View.VISIBLE);
+                rv.setViewVisibility(dvs[k], k == 0 ? View.GONE : View.VISIBLE);
+                rv.setImageViewResource(lgs[k], r.logo);
+                boolean hasIx = r.idx.length() > 0;
+                rv.setViewVisibility(ixs[k], hasIx ? View.VISIBLE : View.GONE);
+                rv.setTextViewText(ixs[k], r.idx);
+                rv.setTextViewText(vals[k], fmt(r.v));
             } else {
-                s += data[k];
+                rv.setViewVisibility(rowIds[k], View.GONE);
             }
         }
-        if (ok) data[3] = s;
-        boolean first = true;
-        for (int k = 0; k < 4; k++) {
-            boolean on = (mask & (1 << k)) != 0;
-            rv.setViewVisibility(rows[k], on ? View.VISIBLE : View.GONE);
-            if (on) {
-                rv.setTextViewText(vals[k], fmt(data[k]));
-                rv.setViewVisibility(dvs[k], first ? View.GONE : View.VISIBLE);
-                first = false;
-            }
-        }
-        rv.setViewVisibility(R.id.bal, first ? View.GONE : View.VISIBLE);
+        rv.setViewVisibility(R.id.bal, rs.isEmpty() ? View.GONE : View.VISIBLE);
         boolean g = (mask & 16) != 0;
         boolean d = (mask & 32) != 0;
         rv.setViewVisibility(R.id.strip, (g || d) ? View.VISIBLE : View.GONE);
@@ -1028,7 +1491,7 @@ public class Core {
         SharedPreferences w = c.getSharedPreferences("w", 0);
         for (int id : m.getAppWidgetIds(cn)) {
             int mask = fixMask(w.getInt("m" + id, 63));
-            int hd = cardH(mask);
+            int hd = cardH(rows(c, id).size(), mask);
             if (hd == 0) continue;
             Bitmap bm = glow(widthDp(c, id), hd, ang, dens);
             RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
