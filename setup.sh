@@ -47,8 +47,8 @@ android {
         applicationId 'com.bal.widget'
         minSdk 26
         targetSdk 34
-        versionCode 9
-        versionName '3.4'
+        versionCode 11
+        versionName '3.6'
     }
 }
 tasks.withType(JavaCompile).configureEach {
@@ -795,14 +795,18 @@ public class MainActivity extends Activity {
         String msg = "";
         for (int k = 0; k < 3; k++) {
             String bk = Core.BANKS[k];
-            msg += nm[k] + ": " + Core.fmt(Core.sum(this, bk)) + "\n";
+            msg += nm[k] + "\n";
             ArrayList<String> ac = Core.accts(this, bk);
             if (ac.isEmpty()) msg += "پیامکی از این بانک پیدا نشد\n";
-            for (String a : ac) msg += Core.accInfo(this, bk, a) + "\n";
+            for (String a : ac) {
+                msg += Core.fmt(Core.accVal(this, bk, a)) + "  |  ";
+                msg += Core.accInfo(this, bk, a) + "\n";
+            }
             msg += "\n";
         }
         msg += "طلا ۱۸: " + Core.fmt(Core.get(this, "g")) + "\n\n";
-        msg += "برای تغییر رنگ و اطلاعات نمایشی، دکمه‌ی تنظیمات ویجت را بزنید.";
+        msg += "برای تغییر رنگ، اطلاعات نمایشی و شماره حساب‌ها، ";
+        msg += "دکمه‌ی تنظیمات ویجت را بزنید.";
         t.setText(msg);
         while (box.getChildCount() > 1) {
             box.removeViewAt(1);
@@ -854,6 +858,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -864,8 +869,10 @@ import java.util.ArrayList;
 public class ConfigActivity extends Activity {
     int wid;
     CheckBox[] cb = new CheckBox[6];
-    RadioGroup[] sg = new RadioGroup[3];
     RadioGroup rg;
+    LinearLayout[] boxes = new LinearLayout[3];
+    TextView[] cnt = new TextView[3];
+    ArrayList<ArrayList<EditText>> fields = new ArrayList<ArrayList<EditText>>();
 
     @Override
     protected void onCreate(Bundle b) {
@@ -879,9 +886,9 @@ public class ConfigActivity extends Activity {
         } catch (Exception e) {
         }
         SharedPreferences w = getSharedPreferences("w", 0);
+        SharedPreferences cfg = getSharedPreferences("cfg", 0);
         int mask = w.getInt("m" + wid, 63);
         int col = w.getInt("c" + wid, 0);
-        int sepm = w.getInt("s" + wid, 0);
         ScrollView sv = new ScrollView(this);
         LinearLayout ll = new LinearLayout(this);
         ll.setOrientation(LinearLayout.VERTICAL);
@@ -913,33 +920,59 @@ public class ConfigActivity extends Activity {
             ll.addView(cb[k]);
         }
         upd();
+        TextView h3 = new TextView(this);
+        h3.setText("\nشماره حساب‌ها");
+        h3.setTextSize(19);
+        ll.addView(h3);
+        TextView hint = new TextView(this);
+        String ht = "برای هر بانک، تعداد حساب‌ها و شماره‌ی هرکدام را همان‌طور که ";
+        ht += "در متن پیامک آمده وارد کنید. برای هر شماره، آخرین پیامک آن نمایش ";
+        ht += "داده می‌شود. اگر تعداد را صفر کنید، مجموع همه‌ی حساب‌های ";
+        ht += "شناسایی‌شده‌ی آن بانک نشان داده می‌شود.";
+        hint.setText(ht);
+        ll.addView(hint);
         String[] bn = new String[]{"ایران زمین", "ملی", "ملت"};
         for (int k = 0; k < 3; k++) {
-            String bk = Core.BANKS[k];
-            ArrayList<String> ac = Core.accts(this, bk);
-            if (ac.size() < 2) continue;
+            final int kk = k;
+            fields.add(new ArrayList<EditText>());
             TextView th = new TextView(this);
-            String txt = "\n" + bn[k] + ": " + Core.digits(String.valueOf(ac.size()));
-            txt += " سپرده شناسایی شد\n";
-            for (int j = 0; j < ac.size(); j++) {
-                String a = ac.get(j);
-                txt += Core.digits(String.valueOf(j + 1)) + ") " + a + " : ";
-                txt += Core.fmt(Core.accVal(this, bk, a)) + "\n";
-            }
-            th.setText(txt);
+            th.setText("\n" + bn[k]);
+            th.setTextSize(17);
             ll.addView(th);
-            sg[k] = new RadioGroup(this);
-            RadioButton r1 = new RadioButton(this);
-            r1.setText("جمع همه سپرده‌ها و نمایش یک عدد");
-            r1.setId(300 + k * 2);
-            RadioButton r2 = new RadioButton(this);
-            r2.setText("مانده هر سپرده جدا، با شماره ۱ و ۲ و ...");
-            r2.setId(301 + k * 2);
-            sg[k].addView(r1);
-            sg[k].addView(r2);
-            boolean sep = (sepm & (1 << k)) != 0;
-            sg[k].check(sep ? 301 + k * 2 : 300 + k * 2);
-            ll.addView(sg[k]);
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            Button minus = new Button(this);
+            minus.setText("−");
+            Button plus = new Button(this);
+            plus.setText("+");
+            cnt[k] = new TextView(this);
+            minus.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    delField(kk);
+                }
+            });
+            plus.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    addField(kk, "");
+                }
+            });
+            row.addView(minus);
+            row.addView(cnt[k]);
+            row.addView(plus);
+            ll.addView(row);
+            boxes[k] = new LinearLayout(this);
+            boxes[k].setOrientation(LinearLayout.VERTICAL);
+            ll.addView(boxes[k]);
+            ArrayList<String> saved;
+            if (cfg.contains("accs:" + Core.BANKS[k])) {
+                saved = Core.wantedRaw(this, Core.BANKS[k]);
+            } else {
+                saved = Core.accts(this, Core.BANKS[k]);
+            }
+            for (String s : saved) addField(k, s);
+            showCount(k);
         }
         TextView h2 = new TextView(this);
         h2.setText("\nرنگ پس‌زمینه");
@@ -969,6 +1002,29 @@ public class ConfigActivity extends Activity {
         setContentView(sv);
     }
 
+    void showCount(int k) {
+        int n = fields.get(k).size();
+        cnt[k].setText("  تعداد حساب‌ها: " + Core.digits(String.valueOf(n)) + "  ");
+    }
+
+    void addField(int k, String text) {
+        EditText e = new EditText(this);
+        e.setSingleLine(true);
+        e.setText(text);
+        e.setHint("شماره حساب، مثلاً 500-820-995050-1");
+        boxes[k].addView(e);
+        fields.get(k).add(e);
+        showCount(k);
+    }
+
+    void delField(int k) {
+        int n = fields.get(k).size();
+        if (n == 0) return;
+        EditText e = fields.get(k).remove(n - 1);
+        boxes[k].removeView(e);
+        showCount(k);
+    }
+
     void upd() {
         int n = 0;
         for (int k = 0; k < 3; k++) {
@@ -989,19 +1045,24 @@ public class ConfigActivity extends Activity {
             if (cb[k].isChecked()) mask |= (1 << k);
         }
         mask = Core.fixMask(mask);
-        int sepm = 0;
-        for (int k = 0; k < 3; k++) {
-            if (sg[k] != null && sg[k].getCheckedRadioButtonId() == 301 + k * 2) {
-                sepm |= (1 << k);
-            }
-        }
         int col = rg.getCheckedRadioButtonId() - 100;
         if (col < 0) col = 0;
         SharedPreferences.Editor e = getSharedPreferences("w", 0).edit();
         e.putInt("m" + wid, mask);
-        e.putInt("s" + wid, sepm);
         e.putInt("c" + wid, col);
         e.apply();
+        SharedPreferences.Editor ce = getSharedPreferences("cfg", 0).edit();
+        for (int k = 0; k < 3; k++) {
+            String joined = "";
+            for (EditText et : fields.get(k)) {
+                String s = et.getText().toString().trim();
+                if (s.length() == 0) continue;
+                if (joined.length() > 0) joined += "\n";
+                joined += s;
+            }
+            ce.putString("accs:" + Core.BANKS[k], joined);
+        }
+        ce.apply();
         Core.render(this);
         Core.startSvc(this);
         Intent r = new Intent();
@@ -1159,10 +1220,15 @@ public class Core {
     }
 
     static void save(Context c, Rec r) {
-        SharedPreferences.Editor ed = c.getSharedPreferences("b", 0).edit();
+        SharedPreferences sp = c.getSharedPreferences("b", 0);
+        SharedPreferences.Editor ed = sp.edit();
         String k = r.bank + ":" + r.acct;
         ed.putLong("a:" + k, r.v);
         ed.putString("s:" + k, desc(r));
+        if (r.ts >= sp.getLong("T:" + r.bank, 0)) {
+            ed.putLong("T:" + r.bank, r.ts);
+            ed.putLong("L:" + r.bank, r.v);
+        }
         ed.apply();
     }
 
@@ -1177,6 +1243,31 @@ public class Core {
         return l;
     }
 
+    static ArrayList<String> entered(Context c, String bank) {
+        String s = c.getSharedPreferences("w", 0).getString("acc_" + bank, "");
+        ArrayList<String> l = new ArrayList<String>();
+        for (String p : s.split("\n")) {
+            String q = p.trim();
+            if (q.length() > 0) l.add(q);
+        }
+        return l;
+    }
+
+    static String onlyDigits(String s) {
+        return clean(s).replaceAll("[^0-9]", "");
+    }
+
+    static long lookup(Context c, String bank, String entered) {
+        String e = onlyDigits(entered);
+        if (e.length() < 3) return -1;
+        for (String a : accts(c, bank)) {
+            String d = onlyDigits(a);
+            if (d.length() < 3) continue;
+            if (d.endsWith(e) || e.endsWith(d)) return accVal(c, bank, a);
+        }
+        return -1;
+    }
+
     static long accVal(Context c, String bank, String acct) {
         return c.getSharedPreferences("b", 0).getLong("a:" + bank + ":" + acct, -1);
     }
@@ -1189,7 +1280,7 @@ public class Core {
         SharedPreferences sp = c.getSharedPreferences("b", 0);
         SharedPreferences.Editor ed = sp.edit();
         for (String k : sp.getAll().keySet()) {
-            boolean old = k.startsWith("L:") || k.startsWith("S:");
+            boolean old = k.startsWith("L:") || k.startsWith("T:");
             if (k.startsWith("a:") || k.startsWith("s:") || old) ed.remove(k);
         }
         ed.apply();
@@ -1351,45 +1442,64 @@ public class Core {
         out.add(r);
     }
 
+    static ArrayList<String> wantedRaw(Context c, String bank) {
+        String s = c.getSharedPreferences("cfg", 0).getString("accs:" + bank, "");
+        ArrayList<String> l = new ArrayList<String>();
+        for (String p : s.split("\n")) {
+            String q = p.trim();
+            if (q.length() > 0) l.add(q);
+        }
+        return l;
+    }
+
+    static String nd(String s) {
+        return clean(s).replaceAll("[^0-9]", "");
+    }
+
+    static long find(Context c, String bank, String want) {
+        String w = nd(want);
+        if (w.length() == 0) return -1;
+        for (String a : accts(c, bank)) {
+            String d = nd(a);
+            boolean hit = d.equals(w) || (w.length() >= 3 && d.endsWith(w));
+            if (hit) return accVal(c, bank, a);
+        }
+        return -1;
+    }
+
     static ArrayList<Row> rows(Context c, int id) {
         SharedPreferences w = c.getSharedPreferences("w", 0);
         int mask = fixMask(w.getInt("m" + id, 63));
-        int sepm = w.getInt("s" + id, 0);
         int[] logos = new int[]{
                 R.drawable.logo_iz, R.drawable.logo_melli, R.drawable.logo_mellat};
         ArrayList<Row> out = new ArrayList<Row>();
         boolean totOn = (mask & 8) != 0;
         int cap = totOn ? 9 : 10;
-        boolean ok = true;
         long tsum = 0;
         for (int k = 0; k < 3; k++) {
             if ((mask & (1 << k)) == 0) continue;
-            ArrayList<String> ac = accts(c, BANKS[k]);
-            if (ac.isEmpty()) {
-                ok = false;
-                addRow(out, cap, logos[k], "", -1);
-                continue;
-            }
-            long bs = 0;
-            for (String a : ac) bs += accVal(c, BANKS[k], a);
-            tsum += bs;
-            boolean sep = ac.size() >= 2 && (sepm & (1 << k)) != 0;
-            if (sep) {
-                int n = 0;
-                for (String a : ac) {
-                    n++;
-                    String ix = digits(String.valueOf(n));
-                    addRow(out, cap, logos[k], ix, accVal(c, BANKS[k], a));
-                }
+            ArrayList<String> want = wantedRaw(c, BANKS[k]);
+            if (want.isEmpty()) {
+                long v = sum(c, BANKS[k]);
+                if (v >= 0) tsum += v;
+                addRow(out, cap, logos[k], "", v);
             } else {
-                addRow(out, cap, logos[k], "", bs);
+                int n = 0;
+                for (String a : want) {
+                    n++;
+                    long v = find(c, BANKS[k], a);
+                    if (v >= 0) tsum += v;
+                    String ix = "";
+                    if (want.size() >= 2) ix = digits(String.valueOf(n));
+                    addRow(out, cap, logos[k], ix, v);
+                }
             }
         }
         if (totOn) {
             Row r = new Row();
             r.logo = R.drawable.logo_tot;
             r.idx = "";
-            r.v = ok ? tsum : -1;
+            r.v = tsum;
             out.add(r);
         }
         return out;
