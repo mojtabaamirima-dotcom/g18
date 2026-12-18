@@ -47,8 +47,8 @@ android {
         applicationId 'com.bal.widget'
         minSdk 26
         targetSdk 34
-        versionCode 6
-        versionName '3.1'
+        versionCode 8
+        versionName '3.3'
     }
 }
 tasks.withType(JavaCompile).configureEach {
@@ -448,16 +448,31 @@ public class MainActivity extends Activity {
         Core.startSvc(this);
         Core.sched(this);
         Core.render(this);
-        String msg = "ایران زمین: " + Core.fmt(Core.sum(this, "iz")) + "\n";
-        msg += "ملی: " + Core.fmt(Core.sum(this, "me")) + "\n";
-        msg += "ملت: " + Core.fmt(Core.sum(this, "ml")) + "\n";
-        msg += "مجموع: " + Core.fmt(Core.total(this)) + "\n";
+        String[] nm = new String[]{"ایران زمین", "ملی", "ملت"};
+        String msg = "";
+        for (int k = 0; k < 3; k++) {
+            String bk = Core.BANKS[k];
+            msg += nm[k] + ": " + Core.fmt(Core.sum(this, bk)) + "\n";
+            String inf = Core.info(this, bk);
+            if (inf.isEmpty()) inf = "پیامکی از این بانک پیدا نشد";
+            msg += inf + "\n\n";
+        }
         msg += "طلا ۱۸: " + Core.fmt(Core.get(this, "g")) + "\n\n";
-        msg += "برای تغییر رنگ و اطلاعات نمایشی، دکمه‌ی تنظیمات هر ویجت را بزنید.";
+        msg += "برای تغییر رنگ و اطلاعات نمایشی، دکمه‌ی تنظیمات ویجت را بزنید.";
         t.setText(msg);
         while (box.getChildCount() > 1) {
             box.removeViewAt(1);
         }
+        Button rs = new Button(this);
+        rs.setText("پاک‌کردن مقادیر ذخیره‌شده و خواندن دوباره");
+        rs.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Core.clearAll(MainActivity.this);
+                refresh();
+            }
+        });
+        box.addView(rs);
         AppWidgetManager am = AppWidgetManager.getInstance(this);
         ComponentName cn = new ComponentName(this, Core.Widget.class);
         int[] ids = am.getAppWidgetIds(cn);
@@ -647,7 +662,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -668,6 +683,9 @@ public class Core {
         String bank;
         String acct;
         long v;
+        String addr;
+        String snip;
+        long ts;
     }
 
     static String clean(String s) {
@@ -717,13 +735,13 @@ public class Core {
         String melli = "\u0628\u0627\u0646\u06A9 \u0645\u0644\u06CC";
         String bank = null;
         String acct = "0";
-        if (a.contains("izbank") || hasIz) {
+        if (a.contains("izbank")) {
             bank = "iz";
             if (hasIz) acct = mi.group();
-        } else if (a.contains("30009417") || t.contains(melli)) {
+        } else if (a.contains("30009417")) {
             bank = "me";
             if (hasAcc) acct = ma.group(1);
-        } else if (a.contains("mellat") || (hasAcc && isMove(t))) {
+        } else if (a.contains("mellat")) {
             bank = "ml";
             if (hasAcc) acct = ma.group(1);
         }
@@ -734,12 +752,41 @@ public class Core {
         r.bank = bank;
         r.acct = acct;
         r.v = Math.round(Long.parseLong(ds) / 10.0);
+        r.addr = (addr == null) ? "" : addr;
+        String sn = t.replace('\n', ' ').replace('\r', ' ');
+        if (sn.length() > 50) sn = sn.substring(0, 50);
+        r.snip = sn;
+        r.ts = System.currentTimeMillis();
         return r;
     }
 
+    static String desc(Rec r) {
+        java.text.SimpleDateFormat f =
+                new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
+        String d = f.format(new java.util.Date(r.ts));
+        return r.addr + " | " + d + " | " + r.acct + " | " + r.snip;
+    }
+
     static void save(Context c, Rec r) {
-        String key = "a:" + r.bank + ":" + r.acct;
-        c.getSharedPreferences("b", 0).edit().putLong(key, r.v).apply();
+        SharedPreferences.Editor ed = c.getSharedPreferences("b", 0).edit();
+        ed.putLong("L:" + r.bank, r.v);
+        ed.putString("S:" + r.bank, desc(r));
+        ed.apply();
+    }
+
+    static String info(Context c, String bank) {
+        return c.getSharedPreferences("b", 0).getString("S:" + bank, "");
+    }
+
+    static void clearAll(Context c) {
+        SharedPreferences sp = c.getSharedPreferences("b", 0);
+        SharedPreferences.Editor ed = sp.edit();
+        for (String k : sp.getAll().keySet()) {
+            if (k.startsWith("a:") || k.startsWith("L:") || k.startsWith("S:")) {
+                ed.remove(k);
+            }
+        }
+        ed.apply();
     }
 
     static String digits(String s) {
@@ -773,18 +820,7 @@ public class Core {
     }
 
     static long sum(Context c, String bank) {
-        Map<String, ?> all = c.getSharedPreferences("b", 0).getAll();
-        long s = 0;
-        boolean any = false;
-        for (Map.Entry<String, ?> e : all.entrySet()) {
-            boolean ok = e.getKey().startsWith("a:" + bank + ":");
-            if (ok && e.getValue() instanceof Long) {
-                s += ((Long) e.getValue()).longValue();
-                any = true;
-            }
-        }
-        if (any) return s;
-        return -1;
+        return c.getSharedPreferences("b", 0).getLong("L:" + bank, -1);
     }
 
     static long total(Context c) {
@@ -803,18 +839,25 @@ public class Core {
 
     static void scan(Context c) {
         Uri u = Uri.parse("content://sms/inbox");
-        String[] cols = new String[]{"address", "body"};
-        HashSet<String> seen = new HashSet<String>();
+        String[] cols = new String[]{"address", "body", "date"};
+        HashMap<String, Rec> found = new HashMap<String, Rec>();
+        boolean readOk = false;
         try (Cursor cur = c.getContentResolver().query(
-                u, cols, null, null, "date DESC LIMIT 300")) {
+                u, cols, null, null, "date DESC LIMIT 1000")) {
+            if (cur != null) readOk = true;
             while (cur != null && cur.moveToNext()) {
                 Rec r = parse(cur.getString(0), cur.getString(1));
                 if (r == null) continue;
-                if (seen.add(r.bank + ":" + r.acct)) {
-                    save(c, r);
-                }
+                r.ts = cur.getLong(2);
+                if (!found.containsKey(r.bank)) found.put(r.bank, r);
             }
         } catch (Exception e) {
+            return;
+        }
+        if (!readOk) return;
+        clearAll(c);
+        for (Rec r : found.values()) {
+            save(c, r);
         }
     }
 
@@ -1014,15 +1057,22 @@ public class Core {
         f.start();
         long t0 = System.currentTimeMillis();
         int k = 0;
-        while (true) {
-            long el = System.currentTimeMillis() - t0;
-            if (done.get() && el > 1500) break;
-            if (el > 8000) break;
-            frame(c, (k * 30) % 360);
-            k++;
-            Thread.sleep(100);
+        try {
+            while (true) {
+                long el = System.currentTimeMillis() - t0;
+                if (done.get() && el > 1500) break;
+                if (el > 8000) break;
+                frame(c, (k * 30) % 360);
+                k++;
+                Thread.sleep(100);
+            }
+        } catch (Exception e) {
+            while (!done.get() && System.currentTimeMillis() - t0 < 8000) {
+                Thread.sleep(100);
+            }
+        } finally {
+            render(c);
         }
-        render(c);
     }
 
     public static class Widget extends AppWidgetProvider {
@@ -1156,7 +1206,10 @@ public class Core {
                                 fetchPrices(Svc.this);
                             } catch (Exception e) {
                             }
-                            render(Svc.this);
+                            try {
+                                render(Svc.this);
+                            } catch (Exception e) {
+                            }
                             try {
                                 Thread.sleep(60000);
                             } catch (InterruptedException e) {
