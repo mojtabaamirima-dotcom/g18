@@ -47,8 +47,8 @@ android {
         applicationId 'com.bal.widget'
         minSdk 26
         targetSdk 34
-        versionCode 11
-        versionName '3.6'
+        versionCode 12
+        versionName '3.7'
     }
 }
 tasks.withType(JavaCompile).configureEach {
@@ -902,7 +902,7 @@ public class ConfigActivity extends Activity {
                 "موجودی حساب ایران زمین",
                 "موجودی حساب ملی",
                 "موجودی حساب ملت",
-                "مجموع نقدینگی (حداقل دو بانک)",
+                "مجموع نقدینگی (حداقل دو حساب)",
                 "قیمت طلای ۱۸ عیار",
                 "قیمت دلار"};
         CompoundButton.OnCheckedChangeListener lis =
@@ -928,7 +928,8 @@ public class ConfigActivity extends Activity {
         String ht = "برای هر بانک، تعداد حساب‌ها و شماره‌ی هرکدام را همان‌طور که ";
         ht += "در متن پیامک آمده وارد کنید. برای هر شماره، آخرین پیامک آن نمایش ";
         ht += "داده می‌شود. اگر تعداد را صفر کنید، مجموع همه‌ی حساب‌های ";
-        ht += "شناسایی‌شده‌ی آن بانک نشان داده می‌شود.";
+        ht += "شناسایی‌شده‌ی آن بانک نشان داده می‌شود. بانک یا حسابی که ";
+        ht += "پیامک ندارد یا مانده‌اش صفر است، در ویجت نمایش داده نمی‌شود.";
         hint.setText(ht);
         ll.addView(hint);
         String[] bn = new String[]{"ایران زمین", "ملی", "ملت"};
@@ -974,6 +975,7 @@ public class ConfigActivity extends Activity {
             for (String s : saved) addField(k, s);
             showCount(k);
         }
+        upd();
         TextView h2 = new TextView(this);
         h2.setText("\nرنگ پس‌زمینه");
         h2.setTextSize(19);
@@ -1005,6 +1007,7 @@ public class ConfigActivity extends Activity {
     void showCount(int k) {
         int n = fields.get(k).size();
         cnt[k].setText("  تعداد حساب‌ها: " + Core.digits(String.valueOf(n)) + "  ");
+        upd();
     }
 
     void addField(int k, String text) {
@@ -1026,11 +1029,18 @@ public class ConfigActivity extends Activity {
     }
 
     void upd() {
+        if (cb[3] == null) return;
         int n = 0;
         for (int k = 0; k < 3; k++) {
-            if (cb[k] != null && cb[k].isChecked()) n++;
+            if (cb[k] == null || !cb[k].isChecked()) continue;
+            int f = 0;
+            if (k < fields.size()) f = fields.get(k).size();
+            if (f > 0) {
+                n += f;
+            } else {
+                n += Core.accts(this, Core.BANKS[k]).size();
+            }
         }
-        if (cb[3] == null) return;
         if (n < 2) {
             cb[3].setChecked(false);
             cb[3].setEnabled(false);
@@ -1416,7 +1426,6 @@ public class Core {
     }
 
     static int fixMask(int mask) {
-        if (Integer.bitCount(mask & 7) < 2) mask &= ~8;
         return mask;
     }
 
@@ -1476,26 +1485,30 @@ public class Core {
         boolean totOn = (mask & 8) != 0;
         int cap = totOn ? 9 : 10;
         long tsum = 0;
+        int accRows = 0;
         for (int k = 0; k < 3; k++) {
             if ((mask & (1 << k)) == 0) continue;
             ArrayList<String> want = wantedRaw(c, BANKS[k]);
+            ArrayList<Long> vals = new ArrayList<Long>();
             if (want.isEmpty()) {
                 long v = sum(c, BANKS[k]);
-                if (v >= 0) tsum += v;
-                addRow(out, cap, logos[k], "", v);
+                if (v > 0) vals.add(Long.valueOf(v));
             } else {
-                int n = 0;
                 for (String a : want) {
-                    n++;
                     long v = find(c, BANKS[k], a);
-                    if (v >= 0) tsum += v;
-                    String ix = "";
-                    if (want.size() >= 2) ix = digits(String.valueOf(n));
-                    addRow(out, cap, logos[k], ix, v);
+                    if (v > 0) vals.add(Long.valueOf(v));
                 }
             }
+            for (int j = 0; j < vals.size(); j++) {
+                long v = vals.get(j).longValue();
+                tsum += v;
+                accRows++;
+                String ix = "";
+                if (vals.size() >= 2) ix = digits(String.valueOf(j + 1));
+                addRow(out, cap, logos[k], ix, v);
+            }
         }
-        if (totOn) {
+        if (totOn && accRows >= 2) {
             Row r = new Row();
             r.logo = R.drawable.logo_tot;
             r.idx = "";
