@@ -47,8 +47,8 @@ android {
         applicationId 'com.bal.widget'
         minSdk 26
         targetSdk 34
-        versionCode 12
-        versionName '3.7'
+        versionCode 14
+        versionName '4.0'
     }
 }
 tasks.withType(JavaCompile).configureEach {
@@ -107,11 +107,11 @@ EOF
 cat > app/src/main/res/xml/widget_info.xml <<'EOF'
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
 android:minWidth="180dp"
-android:minHeight="110dp"
+android:minHeight="40dp"
 android:minResizeWidth="110dp"
 android:minResizeHeight="40dp"
 android:targetCellWidth="3"
-android:targetCellHeight="2"
+android:targetCellHeight="1"
 android:updatePeriodMillis="1800000"
 android:initialLayout="@layout/widget"
 android:resizeMode="horizontal|vertical"
@@ -155,26 +155,98 @@ android:layout_height="match_parent">
 <FrameLayout
 android:id="@+id/card"
 android:layout_width="match_parent"
-android:layout_height="wrap_content"
-android:layout_gravity="center_vertical"
+android:layout_height="match_parent"
 android:background="@drawable/bg0">
-<LinearLayout
+<ViewFlipper
+android:id="@+id/flip"
 android:layout_width="match_parent"
-android:layout_height="wrap_content"
-android:orientation="vertical">
+android:layout_height="match_parent">
 <LinearLayout
-android:id="@+id/bal"
+android:id="@+id/p1"
 android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+android:paddingLeft="16dp"
+android:paddingRight="16dp"
+android:paddingTop="8dp"
+android:paddingBottom="16dp">
+<LinearLayout
+android:id="@+id/g_row"
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<TextView
+android:id="@+id/v_g"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="10sp"
+android:autoSizeMaxTextSize="28sp"
+android:gravity="center_vertical|end"/>
+<ImageView
+android:layout_width="38dp"
+android:layout_height="30dp"
+android:layout_marginLeft="8dp"
+android:src="@drawable/gold_bars"
+android:scaleType="fitCenter"/>
+</LinearLayout>
+<FrameLayout
+android:id="@+id/dv_p"
+android:layout_width="match_parent"
+android:layout_height="1dp"
+android:background="#33FFFFFF"/>
+<LinearLayout
+android:id="@+id/d_row"
+android:layout_width="match_parent"
+android:layout_height="0dp"
+android:layout_weight="1"
+android:orientation="horizontal"
+android:gravity="center_vertical">
+<TextView
+android:id="@+id/v_d"
+android:layout_width="0dp"
+android:layout_height="match_parent"
+android:layout_weight="1"
+android:text="-"
+android:textColor="#FFFFFF"
+android:textStyle="bold"
+android:maxLines="1"
+android:autoSizeTextType="uniform"
+android:autoSizeMinTextSize="10sp"
+android:autoSizeMaxTextSize="28sp"
+android:gravity="center_vertical|end"/>
+<TextView
+android:layout_width="38dp"
 android:layout_height="wrap_content"
+android:layout_marginLeft="8dp"
+android:text="$"
+android:textColor="#FFD54F"
+android:textSize="26sp"
+android:textStyle="bold"
+android:gravity="center"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+android:id="@+id/p2"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:orientation="vertical"
 android:paddingLeft="14dp"
 android:paddingRight="14dp"
-android:paddingTop="6dp"
-android:paddingBottom="6dp">
+android:paddingTop="8dp"
+android:paddingBottom="14dp">
 <LinearLayout
 android:id="@+id/r_0"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -190,8 +262,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_0"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -204,26 +276,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_0"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_0"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_0"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_1"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -239,8 +322,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_1"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -253,26 +336,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_1"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_1"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_1"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_2"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -288,8 +382,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_2"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -302,26 +396,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_2"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_2"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_2"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_3"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -337,8 +442,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_3"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -351,26 +456,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_3"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_3"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_3"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_4"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -386,8 +502,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_4"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -400,26 +516,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_4"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_4"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_4"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_5"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -435,8 +562,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_5"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -449,26 +576,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_5"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_5"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_5"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_6"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -484,8 +622,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_6"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -498,26 +636,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_6"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_6"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_6"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_7"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -533,8 +682,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_7"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -547,26 +696,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_7"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_7"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_7"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_8"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -582,8 +742,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_8"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -596,26 +756,37 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_8"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_8"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
+<ImageView
+android:id="@+id/bl_8"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
 </LinearLayout>
 </LinearLayout>
 <LinearLayout
 android:id="@+id/r_9"
 android:layout_width="match_parent"
-android:layout_height="30dp"
+android:layout_height="0dp"
+android:layout_weight="1"
 android:orientation="vertical"
 android:visibility="gone">
 <FrameLayout
@@ -631,8 +802,8 @@ android:orientation="horizontal"
 android:gravity="center_vertical">
 <ImageView
 android:id="@+id/lg_9"
-android:layout_width="20dp"
-android:layout_height="20dp"
+android:layout_width="22dp"
+android:layout_height="22dp"
 android:src="@drawable/logo_iz"
 android:scaleType="fitCenter"/>
 <TextView
@@ -645,82 +816,43 @@ android:textColor="#FFFFFF"
 android:textSize="10sp"
 android:textStyle="bold"
 android:visibility="gone"/>
-<TextView
-android:id="@+id/v_9"
+<FrameLayout
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
-android:layout_marginLeft="8dp"
+android:layout_marginLeft="8dp">
+<TextView
+android:id="@+id/v_9"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
 android:text="-"
 android:textColor="#FFFFFF"
 android:textStyle="bold"
 android:maxLines="1"
 android:autoSizeTextType="uniform"
 android:autoSizeMinTextSize="8sp"
-android:autoSizeMaxTextSize="15sp"
+android:autoSizeMaxTextSize="20sp"
 android:gravity="center_vertical|end"/>
-</LinearLayout>
-</LinearLayout>
-</LinearLayout>
-<LinearLayout
-android:id="@+id/strip"
-android:layout_width="match_parent"
-android:layout_height="32dp"
-android:orientation="horizontal"
-android:gravity="center_vertical"
-android:background="@drawable/strip"
-android:paddingLeft="14dp"
-android:paddingRight="14dp">
-<LinearLayout
-android:id="@+id/g_item"
-android:layout_width="0dp"
-android:layout_height="match_parent"
-android:layout_weight="1"
-android:orientation="horizontal"
-android:gravity="center">
-<TextView
-android:id="@+id/v_g"
-android:layout_width="wrap_content"
-android:layout_height="wrap_content"
-android:text="-"
-android:textColor="#FFFFFF"
-android:textSize="13sp"
-android:textStyle="bold"
-android:maxLines="1"/>
 <ImageView
-android:layout_width="22dp"
-android:layout_height="18dp"
-android:layout_marginLeft="6dp"
-android:src="@drawable/gold_bars"
-android:scaleType="fitCenter"/>
-</LinearLayout>
-<LinearLayout
-android:id="@+id/d_item"
-android:layout_width="0dp"
+android:id="@+id/bl_9"
+android:layout_width="match_parent"
 android:layout_height="match_parent"
-android:layout_weight="1"
-android:orientation="horizontal"
-android:gravity="center">
+android:scaleType="fitEnd"
+android:visibility="gone"/>
+</FrameLayout>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</ViewFlipper>
 <TextView
-android:id="@+id/v_d"
+android:id="@+id/dots"
 android:layout_width="wrap_content"
 android:layout_height="wrap_content"
-android:text="-"
-android:textColor="#FFFFFF"
-android:textSize="13sp"
-android:textStyle="bold"
-android:maxLines="1"/>
-<TextView
-android:layout_width="wrap_content"
-android:layout_height="wrap_content"
-android:layout_marginLeft="4dp"
-android:text="$"
-android:textColor="#FFD54F"
-android:textSize="14sp"
-android:textStyle="bold"/>
-</LinearLayout>
-</LinearLayout>
-</LinearLayout>
+android:layout_gravity="bottom|center_horizontal"
+android:padding="6dp"
+android:text="●  ○"
+android:textColor="#CCFFFFFF"
+android:textSize="9sp"/>
 <ImageView
 android:id="@+id/glow"
 android:layout_width="match_parent"
@@ -1105,11 +1237,13 @@ import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.SweepGradient;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -1136,6 +1270,8 @@ public class Core {
     static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 "
             + "Chrome/120 Mobile Safari/537.36";
     static final String ACT = "com.bal.widget.REFRESH";
+    static final String ACT_PAGE = "com.bal.widget.PAGE";
+    static final String ACT_REVEAL = "com.bal.widget.REVEAL";
     static final String[] BANKS = new String[]{"iz", "me", "ml"};
     static final int[] BG = new int[]{
             R.drawable.bg0, R.drawable.bg1, R.drawable.bg2, R.drawable.bg3,
@@ -1429,10 +1565,10 @@ public class Core {
         return mask;
     }
 
-    static int cardH(int nRows, int mask) {
-        int h = 0;
-        if (nRows > 0) h += nRows * 30 + 12;
-        if ((mask & 48) != 0) h += 32;
+    static int heightDp(Context c, int id) {
+        Bundle o = AppWidgetManager.getInstance(c).getAppWidgetOptions(id);
+        int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110);
+        if (h < 30) h = 110;
         return h;
     }
 
@@ -1525,6 +1661,37 @@ public class Core {
         return w;
     }
 
+    static Bitmap blurText(String text, int wpx, int hpx) {
+        Bitmap bm = Bitmap.createBitmap(wpx, hpx, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bm);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(0xFFFFFFFF);
+        p.setTypeface(Typeface.DEFAULT_BOLD);
+        float ts = hpx * 0.55f;
+        p.setTextSize(ts);
+        float tw = p.measureText(text);
+        float maxw = wpx * 0.9f;
+        if (tw > maxw) {
+            ts = ts * maxw / tw;
+            p.setTextSize(ts);
+        }
+        p.setTextAlign(Paint.Align.RIGHT);
+        p.setMaskFilter(new BlurMaskFilter(Math.max(2f, ts * 0.2f),
+                BlurMaskFilter.Blur.NORMAL));
+        Paint.FontMetrics fm = p.getFontMetrics();
+        float y = hpx / 2f - (fm.ascent + fm.descent) / 2f;
+        cv.drawText(text, wpx - ts * 0.3f, y, p);
+        return bm;
+    }
+
+    static PendingIntent act(Context c, int id, String action, int code) {
+        Intent in = new Intent(c, Widget.class);
+        in.setAction(action);
+        in.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+        int fl = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
+        return PendingIntent.getBroadcast(c, id * 4 + code, in, fl);
+    }
+
     static RemoteViews build(Context c, int id) {
         SharedPreferences w = c.getSharedPreferences("w", 0);
         int mask = fixMask(w.getInt("m" + id, 63));
@@ -1532,12 +1699,37 @@ public class Core {
         if (col < 0 || col >= BG.length) col = 0;
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
         rv.setInt(R.id.card, "setBackgroundResource", BG[col]);
+        ArrayList<Row> rs = rows(c, id);
+        boolean g = (mask & 16) != 0;
+        boolean d = (mask & 32) != 0;
+        boolean p1 = g || d;
+        boolean p2 = !rs.isEmpty();
+        int page = w.getInt("pg" + id, 0);
+        if (!p1) page = 1;
+        if (!p2 && p1) page = 0;
+        rv.setDisplayedChild(R.id.flip, page);
+        rv.setViewVisibility(R.id.dots, (p1 && p2) ? View.VISIBLE : View.GONE);
+        String dots = (page == 0) ? "\u25CF  \u25CB" : "\u25CB  \u25CF";
+        rv.setTextViewText(R.id.dots, dots);
+        rv.setViewVisibility(R.id.g_row, g ? View.VISIBLE : View.GONE);
+        rv.setViewVisibility(R.id.d_row, d ? View.VISIBLE : View.GONE);
+        rv.setViewVisibility(R.id.dv_p, (g && d) ? View.VISIBLE : View.GONE);
+        rv.setTextViewText(R.id.v_g, fmt(get(c, "g")));
+        long dl = get(c, "d");
+        rv.setTextViewText(R.id.v_d, dl < 0 ? "-" : fa1(dl / 1000.0));
+        long since = System.currentTimeMillis() - w.getLong("rev" + id, 0);
+        boolean blur = since >= 8000;
+        float s = c.getResources().getDisplayMetrics().density / 2f;
+        int n = Math.max(1, rs.size());
+        int rowH = Math.max(16, (heightDp(c, id) - 22) / n);
+        int bw = Math.max(40, Math.round((widthDp(c, id) - 80) * s));
+        int bh = Math.max(12, Math.round(rowH * s));
         int[] rowIds = new int[]{R.id.r_0, R.id.r_1, R.id.r_2, R.id.r_3, R.id.r_4, R.id.r_5, R.id.r_6, R.id.r_7, R.id.r_8, R.id.r_9};
         int[] dvs = new int[]{R.id.dv_0, R.id.dv_1, R.id.dv_2, R.id.dv_3, R.id.dv_4, R.id.dv_5, R.id.dv_6, R.id.dv_7, R.id.dv_8, R.id.dv_9};
         int[] lgs = new int[]{R.id.lg_0, R.id.lg_1, R.id.lg_2, R.id.lg_3, R.id.lg_4, R.id.lg_5, R.id.lg_6, R.id.lg_7, R.id.lg_8, R.id.lg_9};
         int[] ixs = new int[]{R.id.ix_0, R.id.ix_1, R.id.ix_2, R.id.ix_3, R.id.ix_4, R.id.ix_5, R.id.ix_6, R.id.ix_7, R.id.ix_8, R.id.ix_9};
         int[] vals = new int[]{R.id.v_0, R.id.v_1, R.id.v_2, R.id.v_3, R.id.v_4, R.id.v_5, R.id.v_6, R.id.v_7, R.id.v_8, R.id.v_9};
-        ArrayList<Row> rs = rows(c, id);
+        int[] bls = new int[]{R.id.bl_0, R.id.bl_1, R.id.bl_2, R.id.bl_3, R.id.bl_4, R.id.bl_5, R.id.bl_6, R.id.bl_7, R.id.bl_8, R.id.bl_9};
         for (int k = 0; k < rowIds.length; k++) {
             if (k < rs.size()) {
                 Row r = rs.get(k);
@@ -1547,27 +1739,22 @@ public class Core {
                 boolean hasIx = r.idx.length() > 0;
                 rv.setViewVisibility(ixs[k], hasIx ? View.VISIBLE : View.GONE);
                 rv.setTextViewText(ixs[k], r.idx);
-                rv.setTextViewText(vals[k], fmt(r.v));
+                if (blur) {
+                    rv.setTextViewText(vals[k], "");
+                    rv.setViewVisibility(bls[k], View.VISIBLE);
+                    rv.setImageViewBitmap(bls[k], blurText(fmt(r.v), bw, bh));
+                } else {
+                    rv.setTextViewText(vals[k], fmt(r.v));
+                    rv.setViewVisibility(bls[k], View.GONE);
+                }
             } else {
                 rv.setViewVisibility(rowIds[k], View.GONE);
             }
         }
-        rv.setViewVisibility(R.id.bal, rs.isEmpty() ? View.GONE : View.VISIBLE);
-        boolean g = (mask & 16) != 0;
-        boolean d = (mask & 32) != 0;
-        rv.setViewVisibility(R.id.strip, (g || d) ? View.VISIBLE : View.GONE);
-        rv.setViewVisibility(R.id.g_item, g ? View.VISIBLE : View.GONE);
-        rv.setViewVisibility(R.id.d_item, d ? View.VISIBLE : View.GONE);
-        rv.setTextViewText(R.id.v_g, fmt(get(c, "g")));
-        long dl = get(c, "d");
-        rv.setTextViewText(R.id.v_d, dl < 0 ? "-" : fa1(dl / 1000.0));
         rv.setViewVisibility(R.id.glow, View.GONE);
-        Intent ri = new Intent(c, Widget.class);
-        ri.setAction(ACT);
-        int fl = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
-        PendingIntent pi = PendingIntent.getBroadcast(c, id, ri, fl);
-        rv.setOnClickPendingIntent(R.id.root, pi);
-        rv.setOnClickPendingIntent(R.id.card, pi);
+        rv.setOnClickPendingIntent(R.id.p1, act(c, id, ACT, 1));
+        rv.setOnClickPendingIntent(R.id.p2, act(c, id, ACT_REVEAL, 2));
+        rv.setOnClickPendingIntent(R.id.dots, act(c, id, ACT_PAGE, 3));
         return rv;
     }
 
@@ -1611,12 +1798,8 @@ public class Core {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         ComponentName cn = new ComponentName(c, Widget.class);
         float dens = c.getResources().getDisplayMetrics().density;
-        SharedPreferences w = c.getSharedPreferences("w", 0);
         for (int id : m.getAppWidgetIds(cn)) {
-            int mask = fixMask(w.getInt("m" + id, 63));
-            int hd = cardH(rows(c, id).size(), mask);
-            if (hd == 0) continue;
-            Bitmap bm = glow(widthDp(c, id), hd, ang, dens);
+            Bitmap bm = glow(widthDp(c, id), heightDp(c, id), ang, dens);
             RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
             rv.setViewVisibility(R.id.glow, View.VISIBLE);
             rv.setImageViewBitmap(R.id.glow, bm);
@@ -1663,6 +1846,12 @@ public class Core {
 
     public static class Widget extends AppWidgetProvider {
         @Override
+        public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m,
+                int id, Bundle o) {
+            render(c);
+        }
+
+        @Override
         public void onEnabled(Context c) {
             sched(c);
             startSvc(c);
@@ -1681,7 +1870,9 @@ public class Core {
 
         @Override
         public void onReceive(Context c, Intent i) {
-            if (ACT.equals(i.getAction())) {
+            String a = i.getAction();
+            int id = i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+            if (ACT.equals(a)) {
                 final PendingResult pr = goAsync();
                 final Context app = c.getApplicationContext();
                 new Thread(new Runnable() {
@@ -1694,6 +1885,36 @@ public class Core {
                         pr.finish();
                     }
                 }).start();
+            } else if (ACT_PAGE.equals(a)) {
+                SharedPreferences w = c.getSharedPreferences("w", 0);
+                int cur = w.getInt("pg" + id, 0);
+                SharedPreferences.Editor ed = w.edit();
+                ed.putInt("pg" + id, 1 - cur);
+                ed.putLong("rev" + id, 0);
+                ed.apply();
+                render(c);
+            } else if (ACT_REVEAL.equals(a)) {
+                SharedPreferences w = c.getSharedPreferences("w", 0);
+                long ts = w.getLong("rev" + id, 0);
+                boolean on = System.currentTimeMillis() - ts < 8000;
+                long nv = on ? 0 : System.currentTimeMillis();
+                w.edit().putLong("rev" + id, nv).apply();
+                render(c);
+                if (!on) {
+                    final PendingResult pr2 = goAsync();
+                    final Context app2 = c.getApplicationContext();
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(8300);
+                                render(app2);
+                            } catch (Exception e) {
+                            }
+                            pr2.finish();
+                        }
+                    }).start();
+                }
             } else {
                 super.onReceive(c, i);
             }
